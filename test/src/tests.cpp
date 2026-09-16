@@ -1,5 +1,5 @@
-#include "AStarTest.hpp"
-#include "DijkstrasTest.hpp"
+#include "AStarTest.h"
+#include "DijkstrasTest.h"
 
 int main(int argc, char *argv[])
 {

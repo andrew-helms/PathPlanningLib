@@ -3,10 +3,9 @@
 #include <string>
 
 int main() {
-    path_planning_lib();
+    // path_planning_lib();
 
-    std::vector<std::string> vec;
-    vec.push_back("test_package");
-
-    path_planning_lib_print_vector(vec);
+    //std::vector<std::string> vec;
+    //vec.push_back("test_package");
+    //path_planning_lib_print_vector(vec);
 }

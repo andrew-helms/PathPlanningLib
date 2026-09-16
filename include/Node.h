@@ -5,8 +5,8 @@
 #include <numeric>
 #include <vector>
 
-#include "Connection.hpp"
-#include "PathPlanner.hpp"
+#include "Connection.h"
+#include "PathPlanner.h"
 
 namespace PathPlanningLib
 {

@@ -6,14 +6,15 @@
 #include <algorithm>
 #include <iostream>
 
-#include "PathPlanner.hpp"
-#include "Node.hpp"
-#include "Connection.hpp"
-#include "StateStatus.hpp"
-#include "State2D.hpp"
+#include "PathPlanner.h"
+#include "Node.h"
+#include "Connection.h"
+#include "StateStatus.h"
+#include "Concepts.h"
 
 namespace PathPlanningLib{
     template <class V, class E>
+        requires Hashable<V>
     class Dijkstras : public PathPlanner<V, E>
     {
     public:

@@ -2,8 +2,7 @@
 
 #include <memory>
 
-#include "IEdge.hpp"
-#include "State2D.hpp"
+#include "State2D.h"
 
 namespace PathPlanningLib
 {

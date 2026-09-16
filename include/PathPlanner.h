@@ -4,9 +4,9 @@
 #include <unordered_map>
 #include <vector>
 
-#include "StateStatus.hpp"
-#include "Connection.hpp"
-#include "Node.hpp"
+#include "StateStatus.h"
+#include "Connection.h"
+#include "Node.h"
 
 namespace PathPlanningLib
 {

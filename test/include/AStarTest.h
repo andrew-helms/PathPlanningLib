@@ -1,15 +1,15 @@
 #pragma once
 
-#include "Dijkstras.hpp"
+#include "../../include/path_planning_lib.h"
 
 namespace PathPlanningLib
 {
     namespace Tests
     {
-        class DijkstrasTest
+        class AStarTest
         {
         public:
-            static void TestDijkstras();
+            static void TestAStar();
 
         private:
 

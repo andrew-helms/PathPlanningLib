@@ -48,3 +48,21 @@
 
 # CMake files
 CMakeUserPresets.json
+
+# Conan local cache and user configurations
+.conan/
+.conan2/
+
+# Conan 2.x default build and deployment folders
+/build/
+/build-*
+/preset*/
+conanbuildinfo.txt
+
+# Generated build files and dependencies (CMake / Meson / etc. integrations)
+CMakeUserPresets.json
+conan_toolchain.cmake
+conanbuild.sh
+conanbuildenv*
+conanrun*
+deactivate_conan*

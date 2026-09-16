@@ -2,9 +2,9 @@
 #include <vector>
 #include <iostream>
 
-#include "AStarTest.hpp"
-#include "Action2D.hpp"
-#include "State2D.hpp"
+#include "AStarTest.h"
+#include "Action2D.h"
+#include "State2D.h"
 
 namespace PathPlanningLib
 {

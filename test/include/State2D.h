@@ -1,10 +1,9 @@
 #pragma once
 
-#include <IVertex.hpp>
-
-#include "Action2D.hpp"
+#include "Action2D.h"
 
 #include <unordered_set>
+#include <vector>
 
 namespace PathPlanningLib
 {

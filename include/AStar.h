@@ -1,7 +1,12 @@
-#include "Dijkstras.hpp"
+#pragma once
+
+#include "Dijkstras.h"
+#include "Concepts.h"
 
 namespace PathPlanningLib{
-    template <class V, class E> class AStar : public Dijkstras<V, E>
+    template <class V, class E> 
+        requires Hashable<V>
+    class AStar : public Dijkstras<V, E>
     {
     public:
         AStar() : Dijkstras<V, E>()
