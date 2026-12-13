@@ -66,3 +66,7 @@ conanbuild.sh
 conanbuildenv*
 conanrun*
 deactivate_conan*
+# Python build output
+*.egg-info/
+__pycache__/
+/dist/
