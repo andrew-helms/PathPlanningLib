@@ -5,3 +5,4 @@
 
 #include "State2D.h"
 #include "Action2D.h"
+#include "GraphVertex.h"

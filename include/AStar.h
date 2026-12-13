@@ -21,9 +21,12 @@ namespace PathPlanningLib{
             return Dijkstras<V, E>::PlanPath(path, start, goal);
         }
 
-        float CalculateCost(Node<V, E>& parent, const std::shared_ptr<const V>& vertex, const std::shared_ptr<const E>& edge) const override
+        // The path cost stays Dijkstra's (Dijkstras::CalculateCost); the heuristic
+        // only orders the queue. Adding it into the cost, as before, summed the
+        // heuristic of every vertex along a path and could return a longer path.
+        float Heuristic(const V& vertex) const override
         {
-            return parent.GetCost() + parent.GetVertex()->GetCostMultiplier() * edge->GetCost() + vertex->CalculateHeuristic(*m_Goal);
+            return vertex.CalculateHeuristic(*m_Goal);
         }
 
     private:

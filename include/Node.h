@@ -15,12 +15,16 @@ namespace PathPlanningLib
     template <class V, class E> class Node
     {
     public:
-        Node(const std::shared_ptr<const V>& vertex, const PathPlanner<V, E>* planner): m_Vertex(vertex), m_Cost(0), m_Parent(nullptr), m_Planner(planner) { }
+        Node(const std::shared_ptr<const V>& vertex, const PathPlanner<V, E>* planner): m_Vertex(vertex), m_Parent(nullptr), m_Planner(planner), m_Cost(0)
+        {
+            m_Heuristic = m_Planner->Heuristic(*m_Vertex);
+        }
 
         Node(const std::shared_ptr<const V>& vertex, Node<V, E> &parent, const std::shared_ptr<const E>& edge, const PathPlanner<V, E>* planner) : m_Vertex(vertex), m_Planner(planner)
         {
             m_Parent = std::make_shared<Connection<V, E>>(parent.GetVertex(), edge);
             m_Cost = m_Planner->CalculateCost(parent, vertex, edge);
+            m_Heuristic = m_Planner->Heuristic(*m_Vertex);
         }
 
         ~Node()
@@ -28,9 +32,16 @@ namespace PathPlanningLib
 
         }
 
+        // Cost of the path from the start to this vertex.
         double GetCost() const
         {
             return m_Cost;
+        }
+
+        // Search order: path cost plus the planner's heuristic (A*'s f = g + h).
+        double GetPriority() const
+        {
+            return m_Cost + m_Heuristic;
         }
 
         std::shared_ptr<const V> GetVertex() const
@@ -63,7 +74,8 @@ namespace PathPlanningLib
             return m_Parent;
         }
 
-        void UpdateParent(Node<V, E> &parent, const std::shared_ptr<const E>& edge)
+        // Returns true if the route through parent is cheaper (and was taken).
+        bool UpdateParent(Node<V, E> &parent, const std::shared_ptr<const E>& edge)
         {
             double newCost = m_Planner->CalculateCost(parent, m_Vertex, edge);
 
@@ -71,17 +83,19 @@ namespace PathPlanningLib
             {
                 m_Parent = std::make_shared<Connection<V, E>>(parent.GetVertex(), edge);
                 m_Cost = newCost;
+                return true;
             }
+            return false;
         }
 
         bool operator<(const Node<V, E>& rhs) const
         {
-            return GetCost() < rhs.GetCost();
+            return GetPriority() < rhs.GetPriority();
         }
 
         bool operator>(const Node<V, E>& rhs) const
         {
-            return GetCost() > rhs.GetCost();
+            return GetPriority() > rhs.GetPriority();
         }
 
     private:
@@ -89,5 +103,6 @@ namespace PathPlanningLib
         std::shared_ptr<Connection<V, E>> m_Parent;
         const PathPlanner<V, E>* m_Planner;
         double m_Cost;
+        double m_Heuristic = 0;
     };
 }

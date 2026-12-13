@@ -34,15 +34,30 @@ namespace PathPlanningLib{
             nodeQueue.push(startNode);
             nodeMap.emplace(*start, startNode);
 
-            // loop through discovered nodes    
-            for (; !nodeQueue.empty(); nodeQueue.pop())
+            // Loop through discovered nodes. A cheaper route found to a vertex that's
+            // already queued pushes a fresh copy; copies left behind with an older,
+            // higher cost are skipped when they come off the queue (lazy deletion).
+            while (!nodeQueue.empty())
             {
-                Node<V, E> node = nodeQueue.top();
+                Node<V, E> queued = nodeQueue.top();
+                nodeQueue.pop();
 
-                exploredVertices.emplace(*node.GetVertex(), StateStatus::Solved);
+                const V& key = *queued.GetVertex();
+                if (exploredVertices[key] == StateStatus::Solved)
+                {
+                    continue; // already settled through a cheaper route
+                }
+
+                Node<V, E>& node = nodeMap.find(key)->second;
+                if (queued.GetCost() > node.GetCost())
+                {
+                    continue; // stale copy
+                }
+
+                exploredVertices[key] = StateStatus::Solved;
 
                 // Check if goal
-                if (*node.GetVertex() == *goal)
+                if (key == *goal)
                 {
                     std::shared_ptr<Connection<V, E>> parent = node.GetParent();
 
@@ -64,23 +79,23 @@ namespace PathPlanningLib{
                 {
                     std::shared_ptr<const V> vertex = connection->GetVertex();
 
-                    //check if connection has been found before
-                    if (exploredVertices.count(*vertex) == 0)
+                    auto status = exploredVertices.find(*vertex);
+                    if (status == exploredVertices.end())
                     {
                         Node<V, E> connectedNode(vertex, node, connection->GetEdge(), this);
                         exploredVertices.emplace(*vertex, StateStatus::Exploring);
                         nodeMap.emplace(*vertex, connectedNode);
                         nodeQueue.push(connectedNode);
                     }
-                    else if (exploredVertices[*connection->GetVertex()] == StateStatus::Exploring)
+                    else if (status->second == StateStatus::Exploring)
                     {
-                        nodeMap.find(*vertex)->second.UpdateParent(node, connection->GetEdge());
-                    }
-                    else
-                    {
+                        Node<V, E>& known = nodeMap.find(*vertex)->second;
+                        if (known.UpdateParent(node, connection->GetEdge()))
+                        {
+                            nodeQueue.push(known);
+                        }
                     }
                 }
-
             }
 
             return false;
